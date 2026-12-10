@@ -1,7 +1,7 @@
 <template>
   <div class="restocking">
     <div class="page-header">
-      <h2>{{ t('restocking.title') }}</h2>
+      <h1>{{ t('restocking.title') }}</h1>
       <p>{{ t('restocking.description') }}</p>
     </div>
 
@@ -67,7 +67,7 @@
 
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title">{{ t('restocking.title') }}</h3>
+          <h2 class="card-title">{{ t('restocking.title') }}</h2>
           <button class="place-order-btn" :disabled="!canSubmit" @click="placeOrder">
             {{ submitting ? t('restocking.submitting') : t('restocking.placeOrder') }}
           </button>
@@ -306,12 +306,12 @@ export default {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: var(--space-4);
 }
 
 .budget-label {
-  font-weight: 600;
-  color: #0f172a;
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
 }
 
 .budget-slider {
@@ -320,8 +320,8 @@ export default {
 }
 
 .budget-value {
-  font-weight: 700;
-  color: #0f172a;
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
   min-width: 100px;
   text-align: right;
 }
@@ -329,36 +329,36 @@ export default {
 .help-text {
   flex-basis: 100%;
   margin: 0;
-  font-size: 0.813rem;
-  color: #64748b;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
 }
 
 .banner {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
-  padding: 0.875rem 1rem;
-  border-radius: 8px;
-  margin-bottom: 1.25rem;
-  font-size: 0.875rem;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-4);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-5);
+  font-size: var(--text-base);
 }
 
 .success-banner {
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  color: #166534;
+  background: var(--color-success-soft);
+  border: 1px solid var(--color-success-soft);
+  color: var(--color-success);
 }
 
 .error-banner {
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #991b1b;
+  background: var(--color-danger-soft);
+  border: 1px solid var(--color-danger-soft);
+  color: var(--color-danger);
 }
 
 .banner-link {
-  color: #2563eb;
-  font-weight: 600;
+  color: var(--color-accent);
+  font-weight: var(--weight-semibold);
   text-decoration: none;
 }
 
@@ -367,15 +367,15 @@ export default {
 }
 
 .sku {
-  font-size: 0.75rem;
-  color: #64748b;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
 }
 
 .qty-input {
   width: 90px;
-  padding: 0.25rem 0.5rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
 }
 
 .recalculating {
@@ -383,22 +383,22 @@ export default {
 }
 
 .qty-input.invalid {
-  border-color: #dc2626;
-  background: #fef2f2;
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
 }
 
 .place-order-btn {
-  padding: 0.5rem 1.25rem;
-  background: #0f172a;
-  color: white;
+  padding: var(--space-2) var(--space-5);
+  background: var(--color-text);
+  color: var(--color-on-accent);
   border: none;
-  border-radius: 6px;
-  font-weight: 600;
+  border-radius: var(--radius-sm);
+  font-weight: var(--weight-semibold);
   cursor: pointer;
 }
 
 .place-order-btn:disabled {
-  background: #cbd5e1;
+  background: var(--color-border);
   cursor: not-allowed;
 }
 </style>
