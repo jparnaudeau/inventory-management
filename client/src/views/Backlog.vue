@@ -1,7 +1,7 @@
 <template>
   <div class="backlog">
     <div class="page-header">
-      <h2>Backlog Management</h2>
+      <h1>Backlog Management</h1>
       <p>Track and resolve inventory shortages</p>
     </div>
 
@@ -29,10 +29,10 @@
 
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title">Backlog Items</h3>
+          <h2 class="card-title">Backlog Items</h2>
         </div>
         <div v-if="backlogItems.length === 0" style="padding: 3rem; text-align: center;">
-          <p style="font-size: 1.125rem; color: #10b981; font-weight: 600;">
+          <p style="font-size: 1.125rem; color: var(--color-success); font-weight: 600;">
             ✓ No backlog items - all orders can be fulfilled!
           </p>
         </div>
@@ -63,7 +63,7 @@
                   </span>
                 </td>
                 <td>
-                  <span :style="{ color: item.days_delayed > 7 ? '#ef4444' : '#f59e0b' }">
+                  <span :style="{ color: item.days_delayed > 7 ? 'var(--color-danger)' : 'var(--color-warning)' }">
                     {{ item.days_delayed }} days
                   </span>
                 </td>

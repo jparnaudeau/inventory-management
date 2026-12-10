@@ -1,0 +1,180 @@
+/* Shared recipes (cards, metric tiles, tables, badges, states), applied to the
+   class names the views already use. Tokens come from tokens.css. */
+
+/* Page header */
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.page-header h1,
+.page-header h2 {
+  font-size: var(--text-xl);
+}
+.page-header p {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  max-width: 70ch;
+}
+
+/* Metric tiles */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.stat-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+}
+.stat-label {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.stat-value {
+  margin-top: var(--space-2);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+/* Status keeps its meaning on the value and a dot; the tile's own label states it in words. */
+.stat-card.success .stat-value { color: var(--color-success); }
+.stat-card.warning .stat-value { color: var(--color-warning); }
+.stat-card.danger .stat-value { color: var(--color-danger); }
+.stat-card.info .stat-value { color: var(--color-info); }
+.stat-card.success .stat-label::before,
+.stat-card.warning .stat-label::before,
+.stat-card.danger .stat-label::before,
+.stat-card.info .stat-label::before {
+  content: "";
+  display: inline-block;
+  width: var(--space-2);
+  height: var(--space-2);
+  margin-right: var(--space-2);
+  border-radius: var(--radius-full);
+}
+.stat-card.success .stat-label::before { background: var(--color-success); }
+.stat-card.warning .stat-label::before { background: var(--color-warning); }
+.stat-card.danger .stat-label::before { background: var(--color-danger); }
+.stat-card.info .stat-label::before { background: var(--color-info); }
+
+/* Cards and sections */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.card-title {
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+/* Tables */
+.table-container {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+th {
+  text-align: left;
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  background: var(--color-surface-subtle);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+tbody tr:last-child td {
+  border-bottom: none;
+}
+tbody tr:hover {
+  background: var(--color-surface-subtle);
+}
+
+/* Badges: the app's status classes are mapped onto the four status tokens. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+}
+.badge.success,
+.badge.increasing { color: var(--color-success); background: var(--color-success-soft); }
+.badge.warning,
+.badge.medium { color: var(--color-warning); background: var(--color-warning-soft); }
+.badge.danger,
+.badge.decreasing,
+.badge.high { color: var(--color-danger); background: var(--color-danger-soft); }
+.badge.info,
+.badge.stable,
+.badge.low { color: var(--color-info); background: var(--color-info-soft); }
+
+/* Form controls */
+input,
+select,
+textarea {
+  font: inherit;
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+}
+textarea {
+  padding: var(--space-2) var(--space-3);
+}
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  min-height: 0;
+  padding: 0;
+  accent-color: var(--color-accent);
+}
+label {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* Loading and error states */
+.loading {
+  text-align: center;
+  padding: var(--space-12);
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+}
+.error {
+  background: var(--color-danger-soft);
+  border: 1px solid var(--color-danger);
+  color: var(--color-danger);
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  margin: var(--space-4) 0;
+  font-size: var(--text-base);
+}

@@ -1,0 +1,197 @@
+/* Shell layout: left sidebar, top bar, content area. Tokens come from tokens.css. */
+
+/*
+ * Kept from the old App.vue: views rely on browser default margins and
+ * paddings being zeroed (p, ul, button, ...). tokens.css only resets headings.
+ */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-3);
+  background: var(--color-sidebar);
+  color: var(--color-sidebar-text);
+  overflow-y: auto;
+}
+
+.sidebar-brand {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--space-3);
+}
+.sidebar-brand-name {
+  color: var(--color-sidebar-text-strong);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+.sidebar-brand-sub {
+  color: var(--color-sidebar-muted);
+  font-size: var(--text-xs);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.sidebar-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-sidebar-text);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+.sidebar-link:hover {
+  background: var(--color-sidebar-hover);
+  color: var(--color-sidebar-text-strong);
+}
+.sidebar-link.is-active {
+  background: var(--color-sidebar-active);
+  color: var(--color-sidebar-text-strong);
+}
+/* The bar marks the current page without relying on color alone. */
+.sidebar-link.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--space-2);
+  bottom: var(--space-2);
+  width: 3px;
+  border-radius: var(--radius-full);
+  background: var(--color-sidebar-indicator);
+}
+.sidebar :focus-visible {
+  box-shadow: 0 0 0 2px var(--color-sidebar-indicator);
+}
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--topbar-height);
+  padding: var(--space-2) var(--content-padding);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+.topbar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1;
+  justify-content: flex-end;
+}
+.topbar-menu {
+  display: none;
+}
+
+.content {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-max-width);
+  padding: var(--space-8) var(--content-padding) var(--space-12);
+}
+.content:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -100px;
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface);
+  color: var(--color-accent);
+  border-radius: var(--radius-sm);
+}
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 30;
+    width: min(var(--sidebar-width), 85vw);
+    transform: translateX(-100%);
+    visibility: hidden; /* keeps closed-drawer links out of the tab order */
+    transition: transform var(--duration-fast) var(--easing-standard), visibility var(--duration-fast);
+    box-shadow: var(--shadow-overlay);
+  }
+  .is-nav-open .sidebar {
+    transform: none;
+    visibility: visible;
+  }
+  .is-nav-open .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: var(--color-backdrop);
+  }
+  .topbar-menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    cursor: pointer;
+  }
+  .topbar-menu-bar,
+  .topbar-menu-bar::before,
+  .topbar-menu-bar::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: var(--color-text);
+    position: relative;
+  }
+  .topbar-menu-bar::before,
+  .topbar-menu-bar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+  .topbar-menu-bar::before { top: -6px; }
+  .topbar-menu-bar::after { top: 6px; }
+}

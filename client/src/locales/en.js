@@ -6,8 +6,12 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
-    subtitle: 'Inventory Management System'
+    subtitle: 'Inventory Management System',
+    skipToContent: 'Skip to content',
+    menu: 'Menu',
+    mainNavigation: 'Main navigation'
   },
 
   // Dashboard
@@ -105,6 +109,22 @@ export default {
   orders: {
     title: 'Orders',
     description: 'View and manage customer orders',
+    submittedOrders: {
+      title: 'Submitted Orders',
+      empty: 'No restocking orders have been submitted yet',
+      loadError: 'Failed to load submitted orders',
+      leadTime: '{days} days',
+      status: 'Submitted',
+      table: {
+        orderNumber: 'Order Number',
+        submitted: 'Submitted',
+        items: 'Items',
+        total: 'Total Cost',
+        leadTime: 'Lead Time',
+        expectedDelivery: 'Expected Delivery',
+        status: 'Status'
+      }
+    },
     allOrders: 'All Orders',
     totalOrders: 'Total Orders',
     totalRevenue: 'Total Revenue',
@@ -127,6 +147,40 @@ export default {
       expectedDelivery: 'Expected Delivery',
       actualDelivery: 'Actual Delivery'
     }
+  },
+
+  // Restocking
+  restocking: {
+    title: 'Restocking',
+    description: 'Plan a restocking order within a budget, based on forecasted demand',
+    budget: 'Budget',
+    helpText: 'Changing the budget generates a new recommendation and replaces any manual edits to the quantities below.',
+    loading: 'Loading recommendations...',
+    recalculating: 'Recalculating...',
+    overBudget: 'Selected total {total} exceeds the budget of {budget}. Reduce quantities or uncheck lines to place the order.',
+    loadError: 'Failed to load recommendations',
+    daysShort: '{days} days',
+    table: {
+      select: 'Order',
+      item: 'Item',
+      category: 'Category',
+      trend: 'Trend',
+      quantity: 'Quantity',
+      unitCost: 'Unit Cost',
+      lineCost: 'Line Cost',
+      leadTime: 'Lead Time'
+    },
+    stats: {
+      selectedTotal: 'Selected Total',
+      remainingBudget: 'Remaining Budget',
+      leadTime: 'Order Lead Time',
+      selectedItems: 'Selected Items'
+    },
+    placeOrder: 'Place Order',
+    submitting: 'Submitting...',
+    success: 'Order {number} submitted. Total {total}, expected delivery {date}.',
+    submitError: 'Failed to submit the order',
+    viewOrders: 'View orders'
   },
 
   // Finance/Spending
