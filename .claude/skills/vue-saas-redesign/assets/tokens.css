@@ -45,6 +45,14 @@
   --color-info: #1f4fa8;
   --color-info-soft: #e8effb;
 
+  /* Color: chart series, in this order. Info is too close to the accent to
+     be a separate series, so the second series is a violet (white on it 6.5:1). */
+  --color-series-1: var(--color-accent);
+  --color-series-2: #6f42c1;
+  --color-series-2-soft: #f1ebfc;   /* violet text on it 5.6:1 */
+  --color-series-3: var(--color-success);
+  --color-series-4: var(--color-warning);
+
   /* Typography: system stack, no web font download */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Hiragino Sans", "Yu Gothic UI", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;

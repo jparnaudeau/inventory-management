@@ -5,7 +5,8 @@
 
 After a redesign, every color in .vue style blocks and .css files should come
 from the design tokens (var(--color-...)). This script reports the literal
-colors that remain (hex, rgb/rgba, hsl/hsla), file by file, so they can be
+colors that remain (hex, rgb/rgba, hsl/hsla, common named colors such as
+white or black), file by file, so they can be
 replaced or deliberately kept.
 
 Reads: .vue and .css files under the given directory (node_modules, dist and
@@ -29,6 +30,9 @@ SKIPPED_DIRS = {"node_modules", "dist", "build", "coverage"}
 COLOR_PATTERN = re.compile(
     r"#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b"
     r"|\b(?:rgba?|hsla?)\([^)]*\)"
+    # Named colors as declaration values only: the lookarounds skip
+    # property names (white-space), class names (.red) and custom properties.
+    r"|(?<=[:\s,(])(?:white|black|red|green|blue|gray|grey|orange|yellow|purple|pink|navy|silver)(?![-\w])"
 )
 STYLE_BLOCK = re.compile(r"<style\b[^>]*>(.*?)</style>", re.DOTALL | re.IGNORECASE)
 

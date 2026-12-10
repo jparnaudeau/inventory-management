@@ -35,11 +35,11 @@ Content is left aligned, never centered in the viewport, because data screens ar
 |---|---|---|
 | Logo, product name, subtitle | Sidebar brand block | The sidebar is the app's frame |
 | Navigation links | Sidebar nav list, same order, same labels | People keep their bearings |
-| Global filters that apply to the current page | Top bar, or a toolbar row at the top of the content | Close to the data they filter |
+| Global filters that apply to the current page | Default: a toolbar row right under the top bar, sticky at `top: var(--topbar-height)` on wide screens and in normal flow below 1024px. In the top bar only if they fit on one line with the account controls | Close to the data they filter |
 | Language switcher, profile menu, notifications | Right end of the top bar | Common convention for account controls |
 | Secondary links (help, docs, version) | Sidebar footer | Rarely used, out of the way |
 
-Keep each existing component (filter bar, profile menu, language switcher) as a component: move its tag, do not inline its code.
+Keep each existing component (filter bar, profile menu, language switcher) as a component: move its tag, do not inline its code. Restyle its own scoped styles with the tokens (background, container width, old hard-coded sticky offsets); its template and script follow the SKILL.md invariants.
 
 ## Example root component
 
@@ -59,8 +59,7 @@ Keep each existing component (filter bar, profile menu, language switcher) as a 
           :key="item.to"
           :to="item.to"
           class="sidebar-link"
-          :exact-active-class="item.exact ? 'is-active' : ''"
-          :active-class="item.exact ? '' : 'is-active'"
+          exact-active-class="is-active"
         >
           {{ item.label }}
         </router-link>
@@ -100,7 +99,7 @@ const route = useRoute()
 
 // Labels, paths and order come from the old top bar; keep the app's i18n calls.
 const navItems = [
-  { to: '/', label: 'Overview', exact: true },
+  { to: '/', label: 'Overview' },
   { to: '/orders', label: 'Orders' },
 ]
 
@@ -117,7 +116,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
 Adapt, do not copy blindly:
 - **Labels**: if the old nav used `t('nav.x')` or `$t(...)`, the nav items call the same function with the same keys, inside a `computed` so they follow a language change.
-- **Active state**: if the old nav computed `active` by hand (for example `$route.path === '/x'`), replace it with the router's active classes, which also set `aria-current="page"`. The root route needs exact matching, otherwise it stays active everywhere.
+- **Active state**: if the old nav computed `active` by hand (for example `$route.path === '/x'`), replace it with `exact-active-class="is-active"`: the router then sets `aria-current="page"` on the same link, and the root route is not active on other pages. If a section has child routes (`/orders/42`) that should keep its link active, add `active-class="is-active"` on that link and `aria-current` yourself, because the router only sets it on exact matches.
 - **Skip link text and `aria-label`**: use the app's language, through its i18n when it has one (add the keys in every locale file).
 - **No router**: if the app switches views without vue-router, keep its mechanism and render each item as a `button` with class `sidebar-link`, plus `is-active` and `aria-current="page"` on the current one.
 

@@ -5,6 +5,7 @@ Read at step 5 of the SKILL.md, before restyling views and shared components. Ea
 ## Contents
 
 - Hierarchy rules
+- Converting existing values
 - Page header
 - Cards and sections
 - Metric tiles
@@ -25,6 +26,15 @@ These rules keep the result from looking like a kit of identical boxes.
 - **One accent.** `--color-accent` marks what is interactive or selected. Status colors mark status only, never decoration. No gradients.
 - **Spacing from the 4px grid only.** Inside a card: `--space-5` or `--space-6` padding; between cards: `--space-6`; between page sections: `--space-8`.
 - **Type does the hierarchy.** Page title `--text-xl`, section or card title `--text-md` semibold, body `--text-base`, secondary `--text-sm` muted. Sentence case everywhere; no all-caps labels.
+
+## Converting existing values
+
+- **Spacing, radius, font size off the scale**: take the nearest token; on a tie, round spacing up and font sizes down. Keep 1px and 2px hairlines, `50%` circles, and sizes of fixed elements (icons, avatars) as they are.
+- **Font weight 700 or more**: `--weight-semibold`.
+- **Gradients**: a solid token close to the gradient's first color.
+- **All caps**: remove `text-transform: uppercase` and the `letter-spacing` that came with it; the string itself stays unchanged.
+- **Card shadows**: remove them; keep `--shadow-overlay` for menus, modals and the drawer.
+- **Heading levels**: when a page title moves up to `h1`, move the headings below it up by the same step, so no level is skipped.
 
 ## Page header
 
@@ -195,7 +205,7 @@ Keep their open, close and focus behavior as it is; only the look changes.
 
 ## Charts
 
-Hand-made SVG charts: replace hard-coded colors with tokens (`--color-accent` for the main series, then `--color-info`, `--color-success`, `--color-warning`; `--color-border` for grid lines, `--color-text-muted` for axis labels). Read colors from CSS (`fill="currentColor"` on an element styled by a class, or `var(--token)` in a style attribute) rather than duplicating hex values in script. Chart libraries: set their theme options to the same tokens.
+Hand-made SVG charts: replace hard-coded colors with the series tokens in order (`--color-series-1` to `--color-series-4`), `--color-border` for grid lines and `--color-text-muted` for axis labels. Set them through CSS: a class, `fill="currentColor"` on an element styled by a class, or a `style` binding (`:style="{ stroke: 'var(--color-series-1)' }"`). A presentation attribute such as `stroke="var(--color-series-1)"` is not CSS: browsers ignore `var()` there and the shape loses its color. Chart libraries: set their theme options to the same tokens. A chart with more than four series also varies the shape or pattern, and keeps a text legend.
 
 ## Empty, loading and error states
 

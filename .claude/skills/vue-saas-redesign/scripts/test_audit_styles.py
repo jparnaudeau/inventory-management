@@ -67,6 +67,15 @@ class AuditStylesTest(unittest.TestCase):
         report = audit_styles.audit(self.root)
         self.assertNotIn("b.css", report)
 
+    def test_reports_named_colors_but_not_property_or_class_names(self):
+        write(self.root, "a.css", (
+            ".red { white-space: nowrap; }\n"
+            ".a { color: white; border: 1px solid black; }\n"
+            ".b { --gray-ish: var(--color-border); }\n"
+        ))
+        values = [item["value"] for item in audit_styles.audit(self.root)["a.css"]]
+        self.assertEqual(values, ["white", "black"])
+
     def test_main_exit_codes(self):
         self.assertEqual(audit_styles.main([str(self.root)]), 0)
         write(self.root, "a.css", ".a { color: hsl(0, 0%, 0%); }\n")
